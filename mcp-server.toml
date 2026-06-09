@@ -1,0 +1,158 @@
+server_id = "mcp_survey"
+display_name = "Survey Platform"
+version = "1.0.0"
+domain = "research"
+sdk_version = "0.1.0"
+risk_level = "medium"
+writes_allowed = "gated"
+transports = ["stdio"]
+credentials = []
+governance_gates = []
+environments = ["development", "staging", "production"]
+
+[[tools]]
+name = "create_survey"
+description = "Create a new survey (draft)"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "get_survey"
+description = "Get a survey by id"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "list_surveys"
+description = "List surveys by category/status"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "add_question"
+description = "Add a typed question to a draft survey"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "list_questions"
+description = "List a survey's questions in order"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "set_survey_status"
+description = "Set survey status; opening for collection is gated"
+risk_class = "internal_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "create_collector"
+description = "Create a distribution channel (web_link/email/api)"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "list_collectors"
+description = "List a survey's collectors"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "set_collector_status"
+description = "Open or close a collector"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "add_invitations"
+description = "Add email invitations to an email collector"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "send_invitations"
+description = "Send pending email invitations (external delivery)"
+risk_class = "external_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "list_invitations"
+description = "List a collector's invitations and statuses"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "submit_response"
+description = "Submit a (partial or completed) validated response"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "get_response"
+description = "Get a single response by id"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "list_responses"
+description = "List a survey's responses"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "response_summary"
+description = "Response funnel: invited/started/completed + rates"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "question_results"
+description = "Aggregate one question's results by type"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "nps"
+description = "Net Promoter Score with promoter/detractor breakdown"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "csat"
+description = "CSAT/top-box score for a rating question"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "cross_tab"
+description = "Cross-tabulate a metric by a segment question"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "audit_log"
+description = "Recent platform audit-trail entries"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
