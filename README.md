@@ -93,7 +93,7 @@ cd mcp-survey && cargo build --release
 ```toml
 server_id = "mcp_survey"
 display_name = "Survey Platform"
-version = "1.0.0"
+version = "1.1.0"
 domain = "research"
 risk_level = "medium"
 writes_allowed = "gated"
