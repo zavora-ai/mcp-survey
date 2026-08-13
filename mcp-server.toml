@@ -1,158 +1,158 @@
 server_id = "mcp_survey"
-display_name = "Survey Platform"
-version = "1.0.0"
+display_name = "Survey"
+version = "1.1.0"
 domain = "research"
-sdk_version = "0.1.0"
-risk_level = "medium"
+sdk_version = "0.2.0"
+risk_level = "high"
 writes_allowed = "gated"
 transports = ["stdio"]
 credentials = []
-governance_gates = []
+governance_gates = ["mrtr_approval"]
 environments = ["development", "staging", "production"]
 
 [[tools]]
 name = "create_survey"
-description = "Create a new survey (draft)"
+description = "Create a new survey (starts in draft). Anonymous surveys drop respondent identity from responses."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "get_survey"
-description = "Get a survey by id"
+description = "Get a survey by id."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "list_surveys"
-description = "List surveys by category/status"
+description = "List surveys, optionally filtered by category and/or status."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "add_question"
-description = "Add a typed question to a draft survey"
+description = "Add a question to a draft survey. Types: single_choice, multi_choice (need choices), text, rating (need scale_min/max), nps (0-10), number, boolean."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "list_questions"
-description = "List a survey's questions in order"
+description = "List a survey's questions in order."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "set_survey_status"
-description = "Set survey status; opening for collection is gated"
+description = "Set a survey's status: draft/open/closed/archived. Opening (begins collection) requires at least one question and is gated."
 risk_class = "internal_write"
 requires_approval = true
 credential_bindings = []
 
 [[tools]]
 name = "create_collector"
-description = "Create a distribution channel (web_link/email/api)"
+description = "Create a collector (distribution channel) for a survey: web_link, email, or api. Optional response quota caps completed responses."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "list_collectors"
-description = "List a survey's collectors"
+description = "List a survey's collectors."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "set_collector_status"
-description = "Open or close a collector"
+description = "Open or close a collector (a closed collector rejects new responses)."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "add_invitations"
-description = "Add email invitations to an email collector"
+description = "Add email invitations to an email collector (deduplicated). They start as pending until sent."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "send_invitations"
-description = "Send pending email invitations (external delivery)"
+description = "Send all pending invitations on a collector (delivers the survey). External effect — gated."
 risk_class = "external_write"
 requires_approval = true
 credential_bindings = []
 
 [[tools]]
 name = "list_invitations"
-description = "List a collector's invitations and statuses"
+description = "List a collector's invitations and their delivery/response status."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "submit_response"
-description = "Submit a (partial or completed) validated response"
+description = "Submit a response through a collector. Validates survey/collector are open, quota, required questions, and per-type answer validity. Set complete=false to save a partial."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "get_response"
-description = "Get a single response by id"
+description = "Get a single response by id."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "list_responses"
-description = "List a survey's responses"
+description = "List a survey's responses (completed_only defaults true)."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "response_summary"
-description = "Response funnel: invited/started/completed + rates"
+description = "Response funnel for a survey: invited, started, completed, completion rate, and response rate."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "question_results"
-description = "Aggregate one question's results by type"
+description = "Aggregate a single question's results, formatted for its type (distributions, mean/min/max, NPS breakdown, or sample verbatims)."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "nps"
-description = "Net Promoter Score with promoter/detractor breakdown"
+description = "Net Promoter Score for a survey: %promoters − %detractors, with breakdown. Uses the given NPS question or the survey's first NPS question."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "csat"
-description = "CSAT/top-box score for a rating question"
+description = "CSAT/top-box score for a rating question: % of responses at/above top_threshold (default 4), plus mean."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "cross_tab"
-description = "Cross-tabulate a metric by a segment question"
+description = "Cross-tabulate a metric question by a single-choice segment question (e.g. CSAT by channel) for driver/segment analysis."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "audit_log"
-description = "Recent platform audit-trail entries"
+description = "Recent platform audit-trail entries (most recent first)."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
