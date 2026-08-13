@@ -82,7 +82,7 @@ fn dfifty() -> usize { 50 }
 #[derive(Clone)]
 pub struct SurveyServer { pub store: Arc<SurveyStore> }
 
-#[tool_router(server_handler)]
+#[tool_router]
 impl SurveyServer {
     // authoring
     #[tool(description = "Create a new survey (starts in draft). Anonymous surveys drop respondent identity from responses.")]
@@ -221,4 +221,11 @@ impl HealthCheck for SurveyServer {
     async fn check_health(&self) -> HealthStatus {
         HealthStatus { healthy: true, message: Some("operational".into()), latency_ms: Some(1) }
     }
+}
+
+adk_mcp_sdk::mcp_2026_server! {
+    server: SurveyServer,
+    task_tools: [],
+    approval_tools: ["set_survey_status", "send_invitations"],
+    cache_ttl_ms: 60_000,
 }
